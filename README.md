@@ -4,6 +4,10 @@
 
 🟢 **在线站点**：<https://vault.lcrworld.xyz>
 
+📦 **Gitee 仓库**：
+
+[![Vault Collection](https://gitee.com/lcrworld/vault/widgets/widget_1.svg)](https://gitee.com/lcrworld/vault)
+
 ---
 
 ## ✨ 项目简介
