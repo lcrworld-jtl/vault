@@ -1,0 +1,49 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vite
+.trae
+
+# Data & Uploads
+data
+api/data/uploads
+*.db
+*.db-journal
+*.db-wal
+
+# Deployment (sensitive)
+deploy-vault.sh
+wait-and-deploy.sh
+auto-deploy.log
+vault-nginx.conf
+vercel.json
+
+# Lock files (use npm install to generate)
+pnpm-lock.yaml
+pnpm-workspace.yaml
+package-lock.json
+
+# Temp
+/tmp
+*.tar.gz

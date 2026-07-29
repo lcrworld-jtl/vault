@@ -1,0 +1,192 @@
+/* 字体 - 使用 chinese-simplified 子集确保完整覆盖简体中文 */
+@import '@fontsource/noto-serif-sc/chinese-simplified-400.css';
+@import '@fontsource/noto-serif-sc/chinese-simplified-500.css';
+@import '@fontsource/noto-serif-sc/chinese-simplified-600.css';
+@import '@fontsource/noto-serif-sc/chinese-simplified-700.css';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/eb-garamond/600.css';
+@import '@fontsource/eb-garamond/400-italic.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tea-50: #F4EDE0;
+  --tea-300: #C9B89A;
+  --tea-500: #8C7B6B;
+  --brown-900: #3E2C20;
+  --brown-950: #2A2018;
+  /* 中文字体优先，英文衬线兜底 */
+  font-family: 'Noto Serif SC', 'EB Garamond', Georgia, serif;
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 覆盖 fontsource 默认的 font-display: swap，改为 block
+   确保汉字字体加载完成前不显示系统回退字体（避免安卓默认字体闪现） */
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-display: block;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--tea-50);
+  color: var(--brown-950);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--tea-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--tea-500);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brown-900);
+}
+
+/* 淡入淡出动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.fade-in-only {
+  animation: fadeInOnly 0.6s ease-fade both;
+}
+
+/* 开门动画 */
+@keyframes doorLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes doorRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes titleReveal {
+  0% { opacity: 0; letter-spacing: 0.5em; }
+  100% { opacity: 1; letter-spacing: 0.2em; }
+}
+
+/* react-grid-layout 样式 */
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+.react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+.react-grid-item.resizing {
+  transition: none;
+  z-index: 1;
+  will-change: width, height;
+}
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+  cursor: grabbing;
+}
+.react-grid-item.dropping {
+  visibility: hidden;
+}
+.react-grid-item.react-grid-placeholder {
+  background: var(--tea-500);
+  opacity: 0.2;
+  transition-duration: 100ms;
+  z-index: 2;
+}
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+  z-index: 30;
+}
+.react-grid-item > .react-resizable-handle::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--brown-900);
+  border-bottom: 2px solid var(--brown-900);
+}
+
+/* TipTap 编辑器内容样式 */
+.tiptap-content {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.tiptap-content :first-child { margin-top: 0; }
+.tiptap-content p { margin: 0 0 0.8em; line-height: 1.8; }
+.tiptap-content h1, .tiptap-content h2, .tiptap-content h3 {
+  font-weight: 600;
+  margin: 1.2em 0 0.6em;
+  line-height: 1.3;
+}
+.tiptap-content h1 { font-size: 1.8em; }
+.tiptap-content h2 { font-size: 1.4em; }
+.tiptap-content h3 { font-size: 1.15em; }
+.tiptap-content ul, .tiptap-content ol { padding-left: 1.5em; margin: 0 0 0.8em; }
+.tiptap-content li { margin: 0.3em 0; }
+.tiptap-content blockquote {
+  border-left: 3px solid var(--tea-500);
+  padding-left: 1em;
+  margin: 1em 0;
+  font-style: italic;
+  color: var(--brown-900);
+  opacity: 0.85;
+}
+.tiptap-content img { max-width: 100%; height: auto; }
+.tiptap-content a { color: var(--brown-900); text-decoration: underline; }
+.tiptap-content:focus { outline: none; }
+.tiptap-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--tea-500);
+  pointer-events: none;
+  height: 0;
+  opacity: 0.5;
+}
+
+/* ProseMirror 占位 */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #aaa;
+  pointer-events: none;
+  height: 0;
+}
+.ProseMirror:focus { outline: none; }
