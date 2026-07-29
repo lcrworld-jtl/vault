@@ -6,7 +6,7 @@
 
 📦 **Gitee 仓库**：
 
-[![Vault Collection](https://gitee.com/lcrworld/vault/widgets/widget_1.svg)](https://gitee.com/lcrworld/vault)
+[![Vault Collection](https://gitee.com/lcrworld/vault/widgets/widget_3.svg)](https://gitee.com/lcrworld/vault)
 
 ---
 
