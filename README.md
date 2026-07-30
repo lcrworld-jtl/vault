@@ -143,17 +143,14 @@ vault-collection/
 
 ## 📜 许可证
 
-本项目采用 [**GNU General Public License v3.0**](LICENSE) 开源。
+本项目采用 [**MIT License**](LICENSE) 开源。
 
-这意味着你不仅可以自由使用、修改、分发本项目，而且**任何基于本项目的衍生作品都必须以 GPL v3 协议继续开源**。我们希望这份「自由」能一直传递下去 🔗。
+这意味着你可以自由使用、复制、修改、合并、发布、分发、再授权甚至商业使用本项目，**唯一的要求是在所有副本或重要部分中保留版权声明与许可声明**。MIT 是目前最宽松、最流行的开源协议之一，对使用者几乎零限制 🔗。
 
 ```
-Vault Collection  Copyright (C) 2026 lcrworld
+MIT License
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+Copyright (c) 2026 lcrworld
 ```
 
 完整许可证文本请见 [LICENSE](LICENSE) 文件。
