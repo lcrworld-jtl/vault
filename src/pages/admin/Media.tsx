@@ -13,6 +13,26 @@ export default function AdminMedia() {
   const [media, setMedia] = useState<MediaItem[]>([]);
   const [uploading, setUploading] = useState(false);
   const [regenerating, setRegenerating] = useState(false);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
+
+  const copyLink = async (m: MediaItem) => {
+    const fullUrl = window.location.origin + m.url;
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopiedId(m.id);
+      setTimeout(() => setCopiedId(null), 1500);
+    } catch {
+      // fallback
+      const input = document.createElement('input');
+      input.value = fullUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      setCopiedId(m.id);
+      setTimeout(() => setCopiedId(null), 1500);
+    }
+  };
 
   const load = () => mediaApi.list().then(setMedia);
   useEffect(() => { load(); }, []);
@@ -114,6 +134,14 @@ export default function AdminMedia() {
                 className="absolute right-2 top-2 bg-brown-900/80 px-2 py-1 font-garamond text-xs text-tea-50 opacity-0 transition-opacity group-hover:opacity-100"
               >
                 {lang === 'zh' ? '删除' : 'Del'}
+              </button>
+              <button
+                onClick={() => copyLink(m)}
+                className="absolute left-2 top-2 bg-brown-900/80 px-2 py-1 font-garamond text-xs text-tea-50 opacity-0 transition-opacity group-hover:opacity-100"
+              >
+                {copiedId === m.id
+                  ? (lang === 'zh' ? '已复制 ✓' : 'Copied ✓')
+                  : (lang === 'zh' ? '复制链接' : 'Copy link')}
               </button>
             </div>
             <div className="p-2">
