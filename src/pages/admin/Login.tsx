@@ -38,7 +38,7 @@ export default function AdminLogin() {
       </div>
       <div className="w-full max-w-sm border border-tea-700 bg-tea-50 p-10">
         <h1 className="text-center font-serif text-2xl font-medium text-brown-950">
-          {lang === 'zh' ? '井天乐的个人收藏馆' : "Jing Tianle's Collection"}
+          {lang === 'zh' ? 'Vault Collection' : 'Vault Collection'}
         </h1>
         <p className="mt-2 text-center font-garamond text-xs tracking-[0.3em] text-tea-500 uppercase">
           {lang === 'zh' ? '管理后台' : 'Admin Console'}

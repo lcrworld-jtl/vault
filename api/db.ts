@@ -175,13 +175,13 @@ export function initDatabase(): void {
       INSERT INTO settings (id, title_zh, title_en, subtitle_zh, subtitle_en, door_image_url, footer_text_zh, footer_text_en)
       VALUES (1, ?, ?, ?, ?, ?, ?, ?)
     `).run(
-      '井天乐的个人收藏馆',
-      "Jing Tianle's Personal Collection",
+      'Vault Collection',
+      'Vault Collection',
       '私人典藏 · 数字陈列',
       'A Private Digital Archive',
       '',
-      '井天乐 · 谨藏',
-      'Curated by Jing Tianle'
+      'Vault · 谨藏',
+      'Curated by Vault Collection'
     );
   }
 }

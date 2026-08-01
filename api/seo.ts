@@ -60,7 +60,7 @@ function getHomeMeta(): SeoMeta {
   const settings = db.prepare('SELECT * FROM settings WHERE id = 1').get() as any;
   const title = settings?.title_zh
     ? `${settings.title_zh} · ${settings.title_en}`
-    : "井天乐的个人收藏馆 · Jing Tianle's Personal Collection";
+    : "Vault Collection";
   const desc = settings?.subtitle_zh
     ? `${settings.subtitle_zh} / ${settings.subtitle_en}`
     : '私人典藏 · 数字陈列 · A Private Digital Archive';
@@ -98,7 +98,7 @@ function getCollectionMeta(idOrSlug: string): SeoMeta | null {
   `).get(idOrSlug) as any;
   if (!row) return null;
 
-  const title = `${row.title_zh} · ${row.title_en} | 井天乐的个人收藏馆`;
+  const title = `${row.title_zh} · ${row.title_en} | Vault Collection`;
   const desc = (row.desc_zh || row.desc_en || row.title_zh).slice(0, 160);
   // 封面优先；无封面时回退到站点默认图
   const ogImage = toLocalAbsoluteUrl(row.cover_url) || getFallbackImage();
@@ -115,8 +115,8 @@ function getCollectionMeta(idOrSlug: string): SeoMeta | null {
       description: desc,
       image: ogImage,
       url: `${SITE_ORIGIN}/collection/${row.slug}`,
-      author: { '@type': 'Person', name: '井天乐 / Jing Tianle' },
-      publisher: { '@type': 'Person', name: '井天乐 / Jing Tianle' },
+      author: { '@type': 'Person', name: 'Vault Collection' },
+      publisher: { '@type': 'Person', name: 'Vault Collection' },
       inLanguage: ['zh-CN', 'en'],
       articleSection: row.cat_name_zh || undefined,
     },
@@ -149,7 +149,7 @@ function renderHtmlWithMeta(html: string, meta: SeoMeta): string {
     <meta property="og:title" content="${esc(meta.title)}" />
     <meta property="og:description" content="${esc(meta.description)}" />
     <meta property="og:url" content="${SITE_ORIGIN}${esc(meta.canonicalPath)}" />
-    <meta property="og:site_name" content="井天乐的个人收藏馆" />
+    <meta property="og:site_name" content="Vault Collection" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:locale:alternate" content="en_US" />
     ${ogImageTags}
@@ -211,7 +211,7 @@ export function seoMiddleware(clientDist: string) {
  */
 export function sitemapHandler(_req: Request, res: Response): void {
   const settings = db.prepare('SELECT * FROM settings WHERE id = 1').get() as any;
-  const siteName = settings?.title_zh || '井天乐的个人收藏馆';
+  const siteName = settings?.title_zh || 'Vault Collection';
   const collections = db.prepare(`
     SELECT slug, updated_at FROM collection ORDER BY sort ASC, id DESC
   `).all() as { slug: string; updated_at: string }[];
@@ -245,7 +245,7 @@ ${urls}
  * - 针对主流搜索引擎单独配置 Crawl-delay
  */
 export function robotsHandler(_req: Request, res: Response): void {
-  res.type('text/plain').send(`# 井天乐的个人收藏馆 robots.txt
+  res.type('text/plain').send(`# Vault Collection robots.txt
 # https://vault.lcrworld.xyz
 
 # ===== 默认规则：所有爬虫 =====

@@ -12,13 +12,13 @@ function getSettings(): SiteSettings {
   const row = db.prepare('SELECT * FROM settings WHERE id = 1').get() as any;
   if (!row) {
     return {
-      title_zh: '井天乐的个人收藏馆',
-      title_en: "Jing Tianle's Personal Collection",
+      title_zh: 'Vault Collection',
+      title_en: 'Vault Collection',
       subtitle_zh: '私人典藏 · 数字陈列',
       subtitle_en: 'A Private Digital Archive',
       door_image_url: '',
-      footer_text_zh: '井天乐 · 谨藏',
-      footer_text_en: 'Curated by Jing Tianle',
+      footer_text_zh: 'Vault · 谨藏',
+      footer_text_en: 'Curated by Vault Collection',
     };
   }
   return {

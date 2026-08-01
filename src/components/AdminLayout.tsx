@@ -29,7 +29,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className="flex w-60 flex-col border-r border-tea-200 bg-tea-100">
         <div className="border-b border-tea-200 px-6 py-6">
           <h1 className="font-serif text-lg font-medium text-brown-950">
-            {lang === 'zh' ? '井天乐' : 'Jing Tianle'}
+            {lang === 'zh' ? 'Vault Collection' : 'Vault Collection'}
           </h1>
           <p className="mt-1 font-garamond text-xs tracking-[0.2em] text-tea-500 uppercase">
             {lang === 'zh' ? '管理后台' : 'Admin Console'}
