@@ -18,8 +18,7 @@
     "start": "NODE_ENV=production tsx api/server.ts"
   },
   "dependencies": {
-    "@fontsource/eb-garamond": "^5.1.0",
-    "@fontsource/noto-serif-sc": "^5.1.0",
+    
     "@tiptap/extension-image": "^2.10.3",
     "@tiptap/extension-placeholder": "^2.10.3",
     "@tiptap/react": "^2.10.3",

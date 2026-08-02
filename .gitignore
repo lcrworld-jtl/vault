@@ -34,6 +34,7 @@ api/data/uploads
 
 # Deployment (sensitive)
 deploy-vault.sh
+deploy-via-proxy.py
 wait-and-deploy.sh
 auto-deploy.log
 vault-nginx.conf
