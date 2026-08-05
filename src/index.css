@@ -22,13 +22,6 @@
   font-weight: 600;
   src: local('Noto Serif SC'), local('NotoSerifSC'), url('/fonts/noto-serif-sc-600.woff2') format('woff2');
 }
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: local('Noto Serif SC'), local('NotoSerifSC'), url('/fonts/noto-serif-sc-700.woff2') format('woff2');
-}
 
 /* EB Garamond - 英文衬线字体 */
 @font-face {
