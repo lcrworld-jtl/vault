@@ -4,9 +4,12 @@
 
 🟢 **在线站点**：<https://vault.lcrworld.xyz>
 
-📦 **Gitee 仓库**：
+📦 **GitHub 仓库**：
 
 [![Vault Collection](https://gitee.com/lcrworld/vault/widgets/widget_3.svg)](https://gitee.com/lcrworld/vault)
+
+- **Gitee**：<https://gitee.com/lcrworld/vault>
+- **GitHub**：<https://github.com/lcrworld-jtl/vault>
 
 ---
 
@@ -58,7 +61,7 @@ Vault Collection 是一套面向个人收藏者的数字典藏系统。它把零
 | 🗄️ 后端 | Express + TypeScript | 轻量级 Node 服务 |
 | 💾 数据库 | better-sqlite3 | 嵌入式 SQLite，零运维 |
 | 🔐 鉴权 | JWT + bcrypt | 无状态鉴权 + 密码哈希 |
-| 🚀 部署 | Vercel | 一键部署，全球 CDN |
+| 🚀 部署 | 服务器 + Nginx + PM2 | 反向代理 + 进程守护，稳定可控 |
 
 ---
 
@@ -78,7 +81,7 @@ npm install
 npm run dev
 ```
 
-该命令会同时启动前端 Vite 开发服务器（默认 `http://localhost:5173`）和后端 Express 服务（默认 `http://localhost:3010`），前端会自动代理 API 请求到后端。
+该命令会同时启动前端 Vite 开发服务器（默认 `http://localhost:5173`）和后端 Express 服务（默认 `http://localhost:3001`），前端会自动代理 API 请求到后端。
 
 ### 🏗️ 生产构建
 
@@ -87,7 +90,29 @@ npm run build   # 编译 TypeScript + 构建前端静态资源
 npm start       # 以 production 模式启动服务
 ```
 
-生产模式下，后端会托管前端构建产物，单端口（默认 `3010`）即可访问完整站点。
+生产模式下，后端会托管前端构建产物，单端口（默认 `3000`）即可访问完整站点，通过设置 `PORT` 环境变量可自定义端口。
+
+### 🚀 生产部署（服务器 + PM2）
+
+项目推荐部署在自有服务器上，通过 Nginx 反向代理 + PM2 进程守护：
+
+```bash
+# 1. 构建
+npm run build
+
+# 2. 用 PM2 启动（先设置好环境变量）
+PM2 启动命令示例：
+PORT=3010 NODE_ENV=production JWT_SECRET=<你的密钥> \
+  ADMIN_PASSWORD=<你的密码> SITE_ORIGIN=https://<你的域名> \
+  pm2 start "npm start" --name vault-collection
+
+# 3. 配置 Nginx 反向代理到本地端口
+# 示例：location / { proxy_pass http://127.0.0.1:3010; }
+
+# 4. 如需 HTTPS，用 Certbot 申请证书
+```
+
+> 🛡️ 生产环境请务必设置 `JWT_SECRET` 与 `ADMIN_PASSWORD`，并通过 Nginx 配置 HTTPS 证书。
 
 ---
 
@@ -97,13 +122,14 @@ npm start       # 以 production 模式启动服务
 
 | 变量 | 说明 | 默认值 | 必填 |
 |------|------|--------|------|
-| `PORT` | 服务端口 | `3010` | 否 |
+| `PORT` | 服务端口 | 开发 `3001` / 生产 `3000` | 否 |
 | `NODE_ENV` | 运行环境（`development` / `production`） | `development` | 否 |
 | `JWT_SECRET` | JWT 签名密钥 | 开发环境有默认值 | 🔴 生产环境**必须设置** |
 | `ADMIN_USERNAME` | 管理员登录账号 | `vault_admin` | 否 |
 | `ADMIN_PASSWORD` | 管理员登录密码 | 无 | 🔴 **必须设置** |
 | `SITE_ORIGIN` | 站点完整域名（用于 SEO / sitemap） | `http://localhost:3010` | 否 |
-| `DATA_DIR` | SQLite 数据与上传文件目录 | `./data` | 否 |
+
+> 📁 数据目录固定为项目根目录下的 `data/`（SQLite 数据库与上传文件），不可通过环境变量修改。
 
 > ⚠️ **安全提示**：生产环境务必为 `JWT_SECRET` 与 `ADMIN_PASSWORD` 设置高强度随机值，切勿使用默认值或弱口令。
 
@@ -118,15 +144,16 @@ vault-collection/
 │   ├── middleware/            #    JWT 鉴权中间件
 │   ├── db.ts                  #    SQLite 数据库初始化与迁移
 │   ├── seo.ts                 #    SEO 模块（动态 meta / sitemap / robots）
-│   ├── index.ts               #    Vercel Serverless 入口
+│   ├── app.ts                 #    Express 应用配置与路由注册
 │   └── server.ts              #    标准服务入口
 ├── src/                       # 🖼️ React 前端
-│   ├── components/            #    通用组件（Lightbox、Grid 等）
-│   ├── pages/                 #    页面（Home、Collection、Admin）
+│   ├── components/            #    通用组件（Lightbox、TileCanvas 等）
+│   ├── pages/                 #    页面（Home、CollectionDetail、admin）
+│   ├── hooks/                 #    自定义 Hooks
 │   ├── lib/                   #    API 客户端 & 工具函数
 │   └── store/                 #    Zustand 状态管理
 ├── shared/                    # 🤝 前后端共享类型定义
-├── public/                    # 🌐 静态资源
+├── public/                    # 🌐 静态资源（字体、图标）
 ├── vite.config.ts             # ⚡ Vite 配置
 └── tailwind.config.js         # 🎨 TailwindCSS 配置
 ```
@@ -162,6 +189,6 @@ Copyright (c) 2026 lcrworld
 **lcrworld** —— 一个喜欢收藏、也喜欢写代码的人。
 
 - 🌐 个人站点：<https://vault.lcrworld.xyz>
-- 📦 项目仓库：<https://gitee.com/lcrworld/vault>
+- 📦 项目仓库：[Gitee](https://gitee.com/lcrworld/vault) · [GitHub](https://github.com/lcrworld-jtl/vault)
 
 如果这个项目对你有帮助，欢迎 ⭐ Star 支持，也欢迎提 Issue 或 PR 一起完善它 🤝。
