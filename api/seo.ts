@@ -6,7 +6,11 @@
 import type { Request, Response, NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
+import dotenv from 'dotenv';
 import { db } from './db.js';
+
+// ESM 中模块 import 先于 app.js 的 dotenv.config() 执行，这里需自行加载 .env，确保 SITE_ORIGIN 正确
+dotenv.config();
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN || 'http://localhost:3010';
 
@@ -180,13 +184,11 @@ function getIndexHtml(clientDist: string): string {
  * SEO 中间件：拦截非 /api、非 /uploads 的 GET 请求
  * - /collection/:id 注入馆藏元数据
  * - 其他页面注入首页元数据
- * - 仅 GET 请求，且 Accept 含 text/html（排除静态资源）
+ * - 对所有 GET 请求返回 HTML，不受 Accept header 影响
  */
 export function seoMiddleware(clientDist: string) {
   return (req: Request, res: Response, next: NextFunction): void => {
     if (req.method !== 'GET') return next();
-    const accept = req.headers.accept || '';
-    if (!accept.includes('text/html')) return next();
 
     let meta: SeoMeta;
     // 匹配 /collection/:id

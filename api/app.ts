@@ -50,6 +50,10 @@ app.use('/api/health', (_req: Request, res: Response): void => {
   res.status(200).json({ success: true, message: 'ok' });
 });
 
+// SEO：sitemap.xml 和 robots.txt（所有环境可用）
+app.get('/sitemap.xml', sitemapHandler);
+app.get('/robots.txt', robotsHandler);
+
 /**
  * 生产环境：托管前端构建产物
  */
@@ -58,11 +62,7 @@ if (process.env.NODE_ENV === 'production') {
   // 静态资源（JS/CSS/图片等），排除 .html（HTML 由 seoMiddleware 动态注入）
   app.use(express.static(clientDist, { extensions: [], index: false }));
 
-  // SEO：sitemap.xml 和 robots.txt
-  app.get('/sitemap.xml', sitemapHandler);
-  app.get('/robots.txt', robotsHandler);
-
-  // SPA 回退 + SEO meta 注入：所有非 /api、非 /uploads 的 HTML 请求
+  // SPA 回退 + SEO meta 注入：所有非 /api、非 /uploads 的 GET 请求
   // 爬虫抓取时获得含动态 title/meta 的 HTML，浏览器访问时仍正常加载 SPA
   app.get(/^\/(?!api|uploads).*/, seoMiddleware(clientDist));
 }
