@@ -6,8 +6,6 @@
 
 📦 **GitHub 仓库**：
 
-[![Vault Collection](https://gitee.com/lcrworld/vault/widgets/widget_3.svg)](https://gitee.com/lcrworld/vault)
-
 - **Gitee**：<https://gitee.com/lcrworld/vault>
 - **GitHub**：<https://github.com/lcrworld-jtl/vault>
 
@@ -188,7 +186,7 @@ Copyright (c) 2026 lcrworld
 
 **lcrworld** —— 一个喜欢收藏、也喜欢写代码的人。
 
-- 🌐 个人站点：<https://vault.lcrworld.xyz>
+- 🌐 个人站点：<https://lcrworld.xyz>
 - 📦 项目仓库：[Gitee](https://gitee.com/lcrworld/vault) · [GitHub](https://github.com/lcrworld-jtl/vault)
 
 如果这个项目对你有帮助，欢迎 ⭐ Star 支持，也欢迎提 Issue 或 PR 一起完善它 🤝。
