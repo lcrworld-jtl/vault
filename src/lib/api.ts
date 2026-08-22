@@ -45,8 +45,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
 // 鉴权
 export const authApi = {
-  login: (username: string, password: string) =>
-    request<LoginResponse>('/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) }),
+  login: (username: string, password: string, altcha: string) =>
+    request<LoginResponse>('/auth/login', { method: 'POST', body: JSON.stringify({ username, password, altcha }) }),
   me: () => request<{ id: number; username: string }>('/auth/me'),
 };
 

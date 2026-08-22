@@ -39,6 +39,13 @@ wait-and-deploy.sh
 auto-deploy.log
 vault-nginx.conf
 vercel.json
+fetch_server.py
+ssh_run.py
+upload.py
+
+# Dev artifacts
+server-snapshot/
+.trae-html-share-packages/
 
 # Lock files (use npm install to generate)
 pnpm-lock.yaml

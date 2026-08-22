@@ -1,7 +1,8 @@
 /**
  * 管理后台登录页
+ * 登录前需通过 Altcha 人机验证（自托管 widget，challenge 由后端签发）
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '@/store/useStore';
 import { authApi } from '@/lib/api';
@@ -15,13 +16,47 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [altchaPayload, setAltchaPayload] = useState('');
+  const altchaRef = useRef<HTMLElement | null>(null);
+
+  // 动态加载自托管 Altcha widget 脚本（仅登录页需要）
+  useEffect(() => {
+    if (window.customElements?.get('altcha-widget')) return;
+    const script = document.createElement('script');
+    script.src = '/vendor/altcha/altcha.min.js';
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+  }, []);
+
+  // 监听 Altcha 验证事件，保存 payload（人机验证通过后提交到后端校验）
+  useEffect(() => {
+    const el = altchaRef.current;
+    if (!el) return;
+    const onStateChange = (ev: Event) => {
+      const detail = (ev as CustomEvent).detail;
+      if (detail && detail.payload) {
+        setAltchaPayload(detail.payload);
+      }
+    };
+    el.addEventListener('statechange', onStateChange);
+    el.addEventListener('verified', onStateChange);
+    return () => {
+      el.removeEventListener('statechange', onStateChange);
+      el.removeEventListener('verified', onStateChange);
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (!altchaPayload) {
+      setError(lang === 'zh' ? '请先完成人机验证 / Please complete the verification' : '请先完成人机验证 / Please complete the verification');
+      return;
+    }
     setLoading(true);
     try {
-      const { token } = await authApi.login(username, password);
+      const { token } = await authApi.login(username, password, altchaPayload);
       setToken(token);
       navigate('/admin');
     } catch (err: any) {
@@ -69,6 +104,14 @@ export default function AdminLogin() {
               autoComplete="current-password"
             />
           </div>
+
+          {/* Altcha 人机验证 */}
+          <altcha-widget
+            ref={altchaRef}
+            challenge="/api/auth/challenge"
+            name="altcha"
+            style={{ maxWidth: '100%' }}
+          ></altcha-widget>
 
           {error && (
             <p className="border border-brown-800 bg-brown-900 px-4 py-2 font-garamond text-xs text-tea-50">
