@@ -20,10 +20,13 @@ const altchaStore = new CappedMap<string, boolean>({ maxSize: 5_000 });
 const altcha = create({
   hmacSignatureSecret: ALTCHA_HMAC_SECRET,
   // challenge 参数：PBKDF2/SHA-256 工作量证明，10 分钟有效
+  // counter 是"解"：浏览器要从 0 暴力搜到这个值，范围越大求解越久。
+  // 之前 randomInt(5000, 10000) 导致浏览器要算几十秒甚至几分钟，一直卡在验证中；
+  // 改为 0-100，平均约 50 次 PBKDF2（cost=5000），浏览器 1~3 秒可解出。
   createChallengeParameters: () => ({
     algorithm: 'PBKDF2/SHA-256',
     cost: 5_000,
-    counter: randomInt(5_000, 10_000),
+    counter: randomInt(0, 100),
     expiresAt: new Date(Date.now() + 600_000), // 10 minutes
   }),
   deriveKey,
